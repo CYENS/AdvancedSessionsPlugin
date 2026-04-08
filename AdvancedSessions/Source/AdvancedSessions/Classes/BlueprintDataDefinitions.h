@@ -107,6 +107,21 @@ enum class EBPServerPresenceSearchType : uint8
 	DedicatedServersOnly
 };
 
+// Steam lobby distance filter - controls how far Steam searches for lobbies geographically
+// Maps directly to Steam's ELobbyDistanceFilter enum values
+UENUM(BlueprintType)
+enum class EBPLobbyDistanceFilter : uint8
+{
+	// Only lobbies in the same immediate region
+	Close,
+	// Lobbies in the same region or nearby (default Steam behavior)
+	Default,
+	// Lobbies on the same continent
+	Far,
+	// No distance filtering, search worldwide
+	Worldwide
+};
+
 // Wanted this to be switchable in the editor
 UENUM(BlueprintType)
 enum class EBPOnlinePresenceState : uint8

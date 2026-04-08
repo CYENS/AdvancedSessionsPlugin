@@ -16,9 +16,9 @@ UFindSessionsCallbackProxyAdvanced::UFindSessionsCallbackProxyAdvanced(const FOb
 	bIsOnSecondSearch = false;
 }
 
-UFindSessionsCallbackProxyAdvanced* UFindSessionsCallbackProxyAdvanced::FindSessionsAdvanced(UObject* WorldContextObject, class APlayerController* PlayerController, int MaxResults, bool bUseLAN, EBPServerPresenceSearchType ServerTypeToSearch, const TArray<FSessionsSearchSetting> &Filters, bool bEmptyServersOnly, bool bNonEmptyServersOnly, bool bSecureServersOnly, /*bool bSearchLobbies,*/ int MinSlotsAvailable)
+UFindSessionsCallbackProxyAdvanced* UFindSessionsCallbackProxyAdvanced::FindSessionsAdvanced(UObject* WorldContextObject, class APlayerController* PlayerController, int MaxResults, bool bUseLAN, EBPServerPresenceSearchType ServerTypeToSearch, const TArray<FSessionsSearchSetting> &Filters, bool bEmptyServersOnly, bool bNonEmptyServersOnly, bool bSecureServersOnly, /*bool bSearchLobbies,*/ int MinSlotsAvailable, EBPLobbyDistanceFilter LobbyDistanceFilter)
 {
-	UFindSessionsCallbackProxyAdvanced* Proxy = NewObject<UFindSessionsCallbackProxyAdvanced>();	
+	UFindSessionsCallbackProxyAdvanced* Proxy = NewObject<UFindSessionsCallbackProxyAdvanced>();
 	Proxy->PlayerControllerWeakPtr = PlayerController;
 	Proxy->bUseLAN = bUseLAN;
 	Proxy->MaxResults = MaxResults;
@@ -30,6 +30,7 @@ UFindSessionsCallbackProxyAdvanced* UFindSessionsCallbackProxyAdvanced::FindSess
 	Proxy->bSecureServersOnly = bSecureServersOnly;
 	//Proxy->bSearchLobbies = bSearchLobbies;
 	Proxy->MinSlotsAvailable = MinSlotsAvailable;
+	Proxy->LobbyDistanceFilter = LobbyDistanceFilter;
 	return Proxy;
 }
 
@@ -107,6 +108,9 @@ void UFindSessionsCallbackProxyAdvanced::Activate()
 					tem.HardSet(SearchSettings[i].PropertyKeyPair.Key, SearchSettings[i].PropertyKeyPair.Data, SearchSettings[i].ComparisonOp);
 				}
 			}
+
+			// Set lobby distance filter as a custom search setting for the engine to read
+			tem.Set(FName(TEXT("STEAMLOBBYDISTANCEFILTER")), (int32)LobbyDistanceFilter, EOnlineComparisonOp::Equals);
 
 			switch (ServerSearchType)
 			{
